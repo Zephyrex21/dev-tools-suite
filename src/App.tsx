@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Link, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { GlobalErrorBanner } from "./components/GlobalErrorBanner";
 import Landing from "./routes/Landing";
@@ -98,6 +98,7 @@ export default function App() {
             <Route path="/resources/url-parser" element={<ResourcesUrlParser />} />
             <Route path="/resources/html-entities" element={<ResourcesHtmlEntities />} />
           </Route>
+          <Route path="*" element={<main className="p-16 text-center"><h1 className="mb-5 text-3xl font-bold">Tool not found</h1><Link className="underline" to="/app">Browse all tools</Link></main>} />
         </Routes>
       </Suspense>
     </BrowserRouter>

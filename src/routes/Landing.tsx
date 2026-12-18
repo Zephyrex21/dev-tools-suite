@@ -1,6 +1,9 @@
+import { useEffect, useState } from "react";
+import { CommandPalette } from "../components/CommandPalette";
+import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, ShieldCheck, Zap, Lock as LockIcon, Boxes } from "lucide-react";
-import { categories, tools, firstToolInCategory } from "../lib/tools";
+import { categories, tools } from "../lib/tools";
 import { categoryIcons } from "../lib/categoryIcons";
 import { siteConfig } from "../lib/siteConfig";
 import { LandingNav } from "../components/LandingNav";
@@ -16,7 +19,7 @@ const valueProps = [
 
 const faqs = [
   {
-    q: "Is DevKit actually free?",
+    q: "Is SYNTRA actually free?",
     a: "Yes — entirely. It's a static site with no backend, so there's no server cost tied to your usage and nothing to subscribe to.",
   },
   {
@@ -42,17 +45,24 @@ const faqs = [
 ];
 
 export default function Landing() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen(true);
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
   return (
     <div id="top" className="min-h-screen bg-[var(--color-bg)]">
       <LandingNav />
+      <CommandPalette open={open} onClose={() => setOpen(false)} />
 
       {/* Hero */}
-      <section className="relative mx-auto max-w-5xl px-4 pb-8 pt-20 text-center md:px-6 md:pt-28 overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-[0.15] blur-3xl"
-          style={{ backgroundImage: "var(--gradient-premium)" }}
-        />
+      <section className="syntra-hero relative px-4 pb-8 pt-12 text-center md:pt-16">
         <span className="relative mb-6 inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-[12px] font-medium text-[var(--color-ink-dim)]">
           <ShieldCheck size={13} className="text-[var(--color-accent)]" />
           Free · Client-side · {tools.length} tools
@@ -60,32 +70,25 @@ export default function Landing() {
         <h1 className="relative text-balance text-premium-gradient text-[40px] font-bold leading-[1.1] tracking-tight sm:text-[56px]">
           Developer tools,
           <br />
-          without the tab hoarding.
+          right in your browser.
         </h1>
         <p className="relative mx-auto mt-5 max-w-xl text-balance text-[17px] leading-relaxed text-[var(--color-ink-dim)]">
-          JWT, JSON, cryptography, and encoding utilities — in one clean, fast workspace.
-          Every tool runs entirely on your device.
+          Format JSON, inspect JWTs and generate keys. Your data stays on your device.
         </p>
-        <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/app"
-            className="focus-ring inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-strong)] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-opacity hover:opacity-90"
-          >
-            Launch App <ArrowRight size={15} />
-          </Link>
-          <a
-            href="#features"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-2.5 text-[14px] font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-border-strong)]"
-          >
-            See what's inside
-          </a>
+        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog"
+          className="syntra-search focus-ring mx-auto mt-7 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-5 py-4 text-left text-[var(--color-ink-dim)]">
+          <Search size={20} className="text-[var(--color-accent)]" />
+          <span className="flex-1">Search {tools.length} tools…</span>
+          <kbd className="hidden rounded-md border border-[var(--color-border)] px-2 py-1 text-xs sm:block">Ctrl / ⌘ K</kbd>
+        </button>
+        <div className="mt-5 flex flex-wrap justify-center gap-4 text-sm font-medium text-[var(--color-accent)]">
+          <Link to="/json/formatter">Format JSON</Link>
+          <Link to="/jwt/validator">Inspect JWT</Link>
+          <Link to="/encoding/base64">Base64</Link>
+          <Link to="/app" className="inline-flex items-center gap-1">All tools <ArrowRight size={14} /></Link>
         </div>
 
-        <div className="relative mx-auto mt-14 max-w-2xl text-left">
+        <div className="relative mx-auto mt-9 max-w-2xl text-left">
           <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-raised)]">
             <div className="flex items-center gap-1.5 px-3 py-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-bad)]/60" />
@@ -137,7 +140,7 @@ export default function Landing() {
             return (
               <Link
                 key={cat.id}
-                to={firstToolInCategory(cat.id).path}
+                to={`/app?category=${cat.id}`}
                 className="focus-ring group flex flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition-transform hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between">

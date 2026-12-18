@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "DevKit",
-  tagline: "Developer tools, without the tab hoarding.",
+  name: "SYNTRA",
+  tagline: "Developer tools, right in your browser.",
   authorName: "Saurabh",
-  authorUrl: "https://saurabhdev-xi.vercel.app",
+  authorUrl: "https://saurabhraj.is-a.dev",
 };

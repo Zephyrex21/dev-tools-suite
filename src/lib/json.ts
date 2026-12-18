@@ -15,17 +15,33 @@ export function safeParse(text: string): JsonResult<unknown> {
   }
 }
 
-export function formatJson(text: string, indent: number | "tab" = 2): JsonResult<string> {
+// Validate syntax but preserve original tokens, including large IDs and numeric spelling.
+function layoutJson(text: string, unit: string): JsonResult<string> {
   const parsed = safeParse(text);
   if (!parsed.ok) return parsed;
-  const space = indent === "tab" ? "\t" : indent;
-  return { ok: true, value: JSON.stringify(parsed.value, null, space) };
+
+  const compact = text.replace(/"(?:\\.|[^"\\])*"|\s+/g, token => token.startsWith('"') ? token : "");
+  if (!unit) return { ok: true, value: compact };
+  let depth = 0;
+  const newline = () => "\n" + unit.repeat(Math.min(depth, 128));
+  const value = compact.replace(/"(?:\\.|[^"\\])*"|\{\}|\[\]|[{}[\],:]/g, token => {
+    switch (token) {
+      case "{": case "[": depth++; return token + newline();
+      case "}": case "]": depth--; return newline() + token;
+      case ",": return token + newline();
+      case ":": return ": ";
+      default: return token;
+    }
+  });
+  return { ok: true, value };
+}
+
+export function formatJson(text: string, indent: number | "tab" = 2): JsonResult<string> {
+  return layoutJson(text, indent === "tab" ? "\t" : " ".repeat(Math.max(0, Math.min(indent, 10))));
 }
 
 export function minifyJson(text: string): JsonResult<string> {
-  const parsed = safeParse(text);
-  if (!parsed.ok) return parsed;
-  return { ok: true, value: JSON.stringify(parsed.value) };
+  return layoutJson(text, "");
 }
 
 export function sortKeysDeep(value: unknown): unknown {

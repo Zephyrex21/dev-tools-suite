@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, ArrowRight, ShieldCheck } from "lucide-react";
-import { categories, firstToolInCategory } from "../lib/tools";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { siteConfig } from "../lib/siteConfig";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -25,7 +24,7 @@ export function LandingNav() {
           }}
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-accent-strong)] text-white">
-            <ShieldCheck size={16} />
+            <img src="/favicon.svg" alt="" width="32" height="32" />
           </span>
           <span className="text-[16px] font-semibold tracking-tight text-[var(--color-ink)]">{siteConfig.name}</span>
         </a>
@@ -38,15 +37,7 @@ export function LandingNav() {
           >
             Features
           </button>
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={firstToolInCategory(cat.id).path}
-              className="focus-ring shrink-0 whitespace-nowrap text-[13.5px] font-medium text-[var(--color-ink-dim)] transition-colors hover:text-[var(--color-ink)]"
-            >
-              {cat.shortLabel}
-            </Link>
-          ))}
+          <Link to="/app" className="focus-ring text-sm font-medium" onClick={() => setOpen(false)}>All tools</Link>
           <button
             type="button"
             onClick={() => scrollToAnchor("faq")}
@@ -86,16 +77,7 @@ export function LandingNav() {
           >
             Features
           </button>
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={firstToolInCategory(cat.id).path}
-              onClick={() => setOpen(false)}
-              className="focus-ring rounded-lg px-2 py-2 text-left text-[14px] font-medium text-[var(--color-ink-dim)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-ink)]"
-            >
-              {cat.label}
-            </Link>
-          ))}
+          <Link to="/app" className="focus-ring text-sm font-medium" onClick={() => setOpen(false)}>All tools</Link>
           <button
             type="button"
             onClick={() => scrollToAnchor("faq")}

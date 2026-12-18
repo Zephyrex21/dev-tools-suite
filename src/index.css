@@ -6,20 +6,20 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
-  /* Cream premium light theme */
-  --color-bg: #faf6ef;
-  --color-surface: #fffdf9;
-  --color-surface-2: #f3ecdf;
-  --color-border: #e8dfcd;
-  --color-border-strong: #d8c9ab;
+  
+  --color-bg: #f8f9fd;
+  --color-surface: #ffffff;
+  --color-surface-2: #eff0f8;
+  --color-border: #dfe2ef;
+  --color-border-strong: #b9bfda;
 
-  --color-ink: #2b2620;
-  --color-ink-dim: #6b6255;
-  --color-ink-faint: #786d59;
+  --color-ink: #13162c;
+  --color-ink-dim: #505870;
+  --color-ink-faint: #636b82;
 
-  --color-accent: #0068d6;
-  --color-accent-strong: #0068d6;
-  --color-accent-soft: #e8f0fb;
+  --color-accent: #583ed8;
+  --color-accent-strong: #583ed8;
+  --color-accent-soft: #eeebff;
 
   --color-header: #b8641a;
   --color-header-soft: #faeedd;
@@ -35,27 +35,27 @@
   --color-warn: #a8660a;
   --color-warn-soft: #faf0dd;
 
-  --gradient-premium: linear-gradient(135deg, #2b2620 0%, #6b4a24 100%);
+  --gradient-premium: linear-gradient(135deg, #13162c 0%, #6845ed 100%);
 
-  --shadow-card: 0 1px 2px rgba(43,38,32,0.05), 0 1px 14px rgba(43,38,32,0.05);
-  --shadow-raised: 0 8px 30px rgba(43,38,32,0.10), 0 1px 2px rgba(43,38,32,0.06);
+  --shadow-card: 0 1px 2px rgba(47,38,100,0.05), 0 1px 14px rgba(47,38,100,0.05);
+  --shadow-raised: 0 8px 30px rgba(47,38,100,0.10), 0 1px 2px rgba(47,38,100,0.06);
 }
 
 .dark {
-  /* Warm near-black dark theme with gold-gradient capability */
-  --color-bg: #0b0a07;
-  --color-surface: #1b1712;
-  --color-surface-2: #24201a;
-  --color-border: #3a3327;
-  --color-border-strong: #554b39;
+  
+  --color-bg: #090b12;
+  --color-surface: #111420;
+  --color-surface-2: #191d2d;
+  --color-border: #282d43;
+  --color-border-strong: #494f72;
 
-  --color-ink: #f7f2e8;
-  --color-ink-dim: #bfb49f;
-  --color-ink-faint: #85795f;
+  --color-ink: #f3f4ff;
+  --color-ink-dim: #b9bfd6;
+  --color-ink-faint: #969dbb;
 
-  --color-accent: #4aa8ff;
-  --color-accent-strong: #2472d1;
-  --color-accent-soft: #132540;
+  --color-accent: #b5a7ff;
+  --color-accent-strong: #6244dc;
+  --color-accent-soft: #252044;
 
   --color-header: #f0a94e;
   --color-header-soft: #2e2410;
@@ -71,7 +71,7 @@
   --color-warn: #f7c25b;
   --color-warn-soft: #2e2410;
 
-  --gradient-premium: linear-gradient(135deg, #f5d485 0%, #e8b84b 45%, #c9932e 100%);
+  --gradient-premium: linear-gradient(135deg, #ffffff 0%, #d3cbff 45%, #9c92ff 100%);
 
   --shadow-card: 0 1px 2px rgba(0,0,0,0.35), 0 1px 14px rgba(0,0,0,0.3);
   --shadow-raised: 0 8px 32px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.4);
@@ -114,11 +114,20 @@ body {
   outline-offset: 2px;
 }
 
-/* Premium gradient text — warm bronze in light theme, gold in dark.
-   Used sparingly: hero/section headings only, never body text or data. */
+
 .text-premium-gradient {
   background-image: var(--gradient-premium);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
+
+.syntra-hero {
+  background: radial-gradient(ellipse at 30% 15%, #906bff21, transparent 56%),
+              radial-gradient(ellipse at 75% 35%, #32c8ed17, transparent 48%);
+}
+.syntra-search {
+  box-shadow: 0 12px 40px #674de31a, 0 0 0 4px #836aff0d;
+  transition: border-color .18s, box-shadow .18s;
+}
+.syntra-search:hover { border-color: var(--color-accent); box-shadow: 0 12px 44px #674de32e; }

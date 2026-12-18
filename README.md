@@ -1,12 +1,10 @@
-<p align="center">
-  <img src="docs/banner.svg" alt="DevKit — Developer Utility Workspace" width="100%" />
-</p>
+
 
 <div align="center">
 
-# DevKit
+# SYNTRA
 
-**Developer tools, without the tab hoarding.**
+**Developer tools, right in your browser.**
 
 30 JWT, JSON, cryptography, encoding, identity, and web utilities in one fast, client-side workspace.
 
@@ -20,14 +18,14 @@
 
 ## Overview
 
-DevKit brings common developer utilities into a single consistent workspace instead of scattering them across multiple online tools.
+SYNTRA brings common developer utilities into a single consistent workspace instead of scattering them across multiple online tools.
 
 The application is **100% client-side**: there is no backend, database, account system, required API key, or analytics pipeline. Cryptographic operations and data transformations run locally in the browser using Web Crypto API and client-side JavaScript.
 
 ## Architecture
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="DevKit architecture" width="100%" />
+  <img src="docs/architecture.svg" alt="SYNTRA architecture" width="100%" />
 </p>
 
 ### Core flow
@@ -72,25 +70,25 @@ Copy, download, preview, or export
 | **Encoding** | Base64, URL Encoder/Decoder, Regex Tester |
 | **Web** | Lorem Ipsum, URL Parser, HTML Entities |
 
-## Screenshots
+## Screenshots (previous design)
 
 <div align="center">
 
 **Homepage**
 
-<img src="docs/screenshots/screenshot-1.png" alt="DevKit homepage" width="800" />
+<img src="docs/screenshots/screenshot-1.png" alt="SYNTRA homepage" width="800" />
 
 <br /><br />
 
 **In-app dashboard**
 
-<img src="docs/screenshots/screenshot-2.png" alt="DevKit dashboard" width="800" />
+<img src="docs/screenshots/screenshot-2.png" alt="SYNTRA dashboard" width="800" />
 
 <br /><br />
 
 **JSON Formatter**
 
-<img src="docs/screenshots/screenshot-3.png" alt="DevKit JSON Formatter" width="800" />
+<img src="docs/screenshots/screenshot-3.png" alt="SYNTRA JSON Formatter" width="800" />
 
 </div>
 
@@ -129,7 +127,7 @@ No environment variables or API keys are required.
 
 ## Deployment
 
-DevKit is a static Vite application and can be deployed to any static hosting provider.
+SYNTRA is a static Vite application and can be deployed to any static hosting provider.
 
 - Vercel
 - Netlify
@@ -161,7 +159,7 @@ Each tool follows a simple pattern: **route component + reusable logic module + 
 
 ## Security & Privacy
 
-DevKit is designed around local processing. User-provided text and files are processed in the browser rather than uploaded to an application backend.
+SYNTRA is designed around local processing. User-provided text and files are processed in the browser rather than uploaded to an application backend.
 
 For sensitive cryptographic material, users should still verify the implementation and environment before relying on generated output in production systems.
 

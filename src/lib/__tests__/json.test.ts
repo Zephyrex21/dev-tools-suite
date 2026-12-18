@@ -151,3 +151,10 @@ describe("escapeJsonString / unescapeJsonString", () => {
     if (back.ok) expect(back.value).toBe(original);
   });
 });
+
+it("preserves large IDs, decimal precision and quoted whitespace", () => {
+  const input = '{"id":9007199254740993,"n":1.00000000000000001,"text":"a  b, []"}';
+  const result = formatJson(input, 2);
+  expect(result.ok).toBe(true);
+  if (result.ok) expect(minifyJson(result.value)).toEqual({ ok: true, value: input });
+});

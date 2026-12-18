@@ -1,9 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { categories, tools } from "../lib/tools";
 import { categoryIcons } from "../lib/categoryIcons";
 
 export default function Home() {
+  const [params] = useSearchParams();
+  const selected = categories.find(cat => cat.id === params.get("category"));
   return (
     <div>
       <div className="mb-10">
@@ -12,9 +14,7 @@ export default function Home() {
           Free · Client-side · Nothing leaves your browser
         </span>
         <h1 className="text-premium-gradient text-[34px] font-bold tracking-tight sm:text-[42px]">
-          All {tools.length} tools,
-          <br />
-          one workspace.
+          {selected?.label ?? `All ${tools.length} tools`}
         </h1>
         <p className="mt-3 max-w-lg text-[16px] leading-relaxed text-[var(--color-ink-dim)]">
           Every tool runs locally — no uploads, no accounts, no rate limits.
@@ -24,7 +24,8 @@ export default function Home() {
         </p>
       </div>
 
-      {categories.map((cat) => {
+      {selected && <Link className="mb-5 inline-block text-[var(--color-accent)]" to="/app">← All tools</Link>}
+      {(selected ? [selected] : categories).map((cat) => {
         const Icon = categoryIcons[cat.id];
         return (
           <div key={cat.id} className="mb-10">

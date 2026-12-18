@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Menu, Search, ShieldCheck } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function TopBar({ onMenuClick, onSearchClick }: { onMenuClick: () => void; onSearchClick: () => void }) {
@@ -17,10 +17,10 @@ export function TopBar({ onMenuClick, onSearchClick }: { onMenuClick: () => void
           </button>
           <Link to="/" className="focus-ring flex items-center gap-2 rounded-lg">
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-accent-strong)] text-white">
-              <ShieldCheck size={15} />
+              <img src="/favicon.svg" alt="" width="32" height="32" />
             </span>
             <span className="text-[15px] font-semibold tracking-tight text-[var(--color-ink)]">
-              DevKit
+              SYNTRA
             </span>
           </Link>
         </div>

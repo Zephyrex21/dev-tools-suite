@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import { UploadCloud } from "lucide-react";
+import { UploadCloud, Maximize2, Minimize2 } from "lucide-react";
 import { CopyButton } from "./CopyButton";
 import { DownloadButton } from "./DownloadButton";
 import { CodeArea } from "./CodeArea";
@@ -36,6 +36,7 @@ export function Panel({
   showLineNumbers,
   downloadFilename,
 }: PanelProps) {
+  const [expanded, setExpanded] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isEditable = !readOnly && !!onChange;
@@ -60,15 +61,15 @@ export function Panel({
       onDragOver={isEditable ? (e) => { e.preventDefault(); setIsDragging(true); } : undefined}
       onDragLeave={isEditable ? () => setIsDragging(false) : undefined}
       onDrop={isEditable ? handleDrop : undefined}
-      className={`relative flex flex-col rounded-2xl border bg-[var(--color-surface)] shadow-[var(--shadow-card)] overflow-hidden transition-colors ${
+      className={`editor-panel relative flex flex-col rounded-2xl border bg-[var(--color-surface)] shadow-[var(--shadow-card)] overflow-hidden transition-colors ${
         isDragging ? "border-[var(--color-accent)]" : "border-[var(--color-border)]"
       }`}
     >
-      <div className="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-2.5">
+      <div className="flex flex-wrap gap-2 items-center justify-between border-b border-[var(--color-border)] px-4 py-2.5">
         <span className="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-dim)]">
           {label}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {rightSlot}
           {isEditable && (
             <>
@@ -96,12 +97,16 @@ export function Panel({
           )}
           {downloadFilename && <DownloadButton value={value} filename={downloadFilename} />}
           <CopyButton value={value} />
+          <button className="pin-control" type="button" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}
+            aria-label={(expanded?"Shrink ":"Expand ")+label} title={expanded?"Shrink editor":"Expand editor"}>
+            {expanded?<Minimize2 size={15}/>:<Maximize2 size={15}/>}
+          </button>
         </div>
       </div>
 
       {monospace ? (
-        <div className={minHeight.replace(/^min-h-/, "h-")}>
-          <CodeArea
+        <div className={expanded?"h-[65dvh]":minHeight.replace(/^min-h-/, "h-")}>
+          <CodeArea label={label}
             value={value}
             onChange={onChange}
             readOnly={readOnly}
@@ -111,16 +116,17 @@ export function Panel({
           />
         </div>
       ) : (
-        <textarea
+        <textarea aria-label={label}
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
           readOnly={readOnly}
           placeholder={placeholder}
           spellCheck={false}
-          className={`focus-ring w-full flex-1 resize-none bg-transparent px-4 py-3 text-[13px] leading-relaxed text-[var(--color-ink)] placeholder:text-[var(--color-ink-faint)] font-sans ${minHeight}`}
+          className={`focus-ring w-full flex-1 resize-none bg-transparent px-4 py-3 text-[13px] leading-relaxed text-[var(--color-ink)] placeholder:text-[var(--color-ink-faint)] font-sans ${expanded?"min-h-[65dvh]":minHeight}`}
         />
       )}
 
+      {language==="json" && <div className="editor-meta">{readOnly?"OUTPUT":"INPUT"} · {value.length.toLocaleString()} chars</div>}
       {isDragging && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[var(--color-accent-soft)]/90">
           <span className="text-[13px] font-semibold text-[var(--color-accent)]">Drop file to load</span>

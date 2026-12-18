@@ -16,6 +16,7 @@ const transparentTextStyle: React.CSSProperties = {
 } as React.CSSProperties;
 
 interface CodeAreaProps {
+  label?: string;
   value: string;
   onChange?: (value: string) => void;
   readOnly?: boolean;
@@ -25,6 +26,7 @@ interface CodeAreaProps {
 }
 
 export function CodeArea({
+  label,
   value,
   onChange,
   readOnly = false,
@@ -94,7 +96,7 @@ export function CodeArea({
           </pre>
         )}
         <textarea
-          ref={textareaRef}
+          aria-label={label} ref={textareaRef}
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
           onScroll={handleScroll}

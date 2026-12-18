@@ -1,3 +1,5 @@
+import { recent } from "../lib/workspace";
+import { toolByPath } from "../lib/tools";
 import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { X } from "lucide-react";
@@ -12,6 +14,13 @@ export function Layout() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { pathname } = useLocation();
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const tool = toolByPath(pathname);
+    if (tool) recent.visit(tool.id);
+    document.title = (tool ? tool.name : "Workspace") + " · SYNTRA";
+    return () => { document.title = "SYNTRA — Developer tools, right in your browser"; };
+  }, [pathname]);
 
   useFocusTrap(drawerRef, drawerOpen);
 
@@ -38,7 +47,7 @@ export function Layout() {
       <TopBar onMenuClick={() => setDrawerOpen(true)} onSearchClick={() => setPaletteOpen(true)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
-      <div className="mx-auto flex max-w-7xl">
+      <div className="mx-auto flex max-w-[1560px]">
         <Sidebar />
 
         {drawerOpen && (
@@ -75,8 +84,8 @@ export function Layout() {
           </div>
         )}
 
-        <main id="main-content" className="min-w-0 flex-1 px-4 py-8 md:px-8">
-          <div className="mx-auto max-w-4xl">
+        <main id="main-content" className="min-w-0 flex-1 px-4 py-8 md:px-6 xl:px-10">
+          <div className="mx-auto max-w-[1180px]">
             <ErrorBoundary key={pathname}>
               <Outlet />
             </ErrorBoundary>

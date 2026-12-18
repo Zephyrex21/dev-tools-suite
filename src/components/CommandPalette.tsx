@@ -1,3 +1,4 @@
+import { toolName } from "../lib/workspace";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, ArrowRight, CornerDownLeft } from "lucide-react";
@@ -9,14 +10,14 @@ const categoryLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]))
 function fuzzyScore(query: string, tool: ToolMeta): number {
   const q = query.toLowerCase().trim();
   if (!q) return 1;
-  const name = tool.name.toLowerCase();
+  const name = toolName(tool).toLowerCase();
   const desc = tool.description.toLowerCase();
   const cat = categoryLabel[tool.category].toLowerCase();
   if (name.startsWith(q)) return 100;
   if (name.includes(q)) return 80;
   if (cat.includes(q)) return 50;
   if (desc.includes(q)) return 30;
-  return 0;
+  return q.split(/\s+/).every(word => (name+" "+desc+" "+cat).includes(word)) ? 20 : 0;
 }
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -48,6 +49,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     setActiveIndex(0);
   }, [query]);
 
+  useEffect(() => {
+    if (open) containerRef.current?.querySelector('[data-current="true"]')?.scrollIntoView({block:"nearest"});
+  }, [open,activeIndex,query]);
+
   function go(tool: ToolMeta) {
     navigate(tool.path);
     onClose();
@@ -58,7 +63,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       onClose();
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActiveIndex((i) => Math.min(i + 1, results.length - 1));
+      setActiveIndex((i) => Math.min(i + 1, Math.max(0,results.length - 1)));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex((i) => Math.max(i - 1, 0));
@@ -71,7 +76,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh]">
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[10dvh]">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
       <div
         ref={containerRef}
@@ -87,7 +92,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search tools…"
+            aria-label="Search tools" placeholder="Search tools…"
             className="focus-ring w-full bg-transparent text-[14px] text-[var(--color-ink)] placeholder:text-[var(--color-ink-faint)]"
           />
           <kbd className="shrink-0 rounded border border-[var(--color-border)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-ink-faint)]">
@@ -101,7 +106,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           ) : (
             results.map((t, i) => (
               <button
-                key={t.id}
+                key={t.id} data-current={i===activeIndex}
                 type="button"
                 onClick={() => go(t)}
                 onMouseEnter={() => setActiveIndex(i)}
@@ -112,7 +117,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className={`text-[13.5px] font-medium ${i === activeIndex ? "text-[var(--color-accent)]" : "text-[var(--color-ink)]"}`}>
-                      {t.name}
+                      {toolName(t)}
                     </span>
                     <span className="text-[11px] text-[var(--color-ink-faint)]">{categoryLabel[t.category]}</span>
                   </div>

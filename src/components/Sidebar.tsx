@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ChevronDown, LayoutGrid, Star, Clock } from "lucide-react";
 import { categories, tools } from "../lib/tools";
 import { categoryIcons } from "../lib/categoryIcons";
 
 function useActiveCategory(): string {
   const { pathname } = useLocation();
   const active = tools.find((t) => t.path === pathname);
-  return active?.category ?? categories[0].id;
+  return active?.category ?? "";
 }
 
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -28,7 +28,11 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   }
 
   return (
-    <nav className="flex flex-col gap-1 px-3 py-5">
+    <nav className="tool-rail flex flex-col gap-1 px-3 py-5">
+      <Link to="/app" onClick={onNavigate}><LayoutGrid size={16}/>All tools</Link>
+      <Link to="/app?category=pinned" onClick={onNavigate}><Star size={16}/>Pinned</Link>
+      <Link to="/app?category=recent" onClick={onNavigate}><Clock size={16}/>Recent</Link>
+      <span className="eyeline mt-6 px-3 pb-2">Collections</span>
       {categories.map((cat) => {
         const isOpen = openCategories.has(cat.id);
         const catTools = tools.filter((t) => t.category === cat.id);
@@ -41,9 +45,9 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               aria-expanded={isOpen}
               className="focus-ring flex w-full items-center justify-between rounded-lg px-3 py-2 text-left"
             >
-              <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink-faint)]">
+              <span className="flex items-center gap-2 text-[13px] font-medium">
                 <Icon size={13} />
-                {cat.label}
+                {cat.shortLabel}
               </span>
               <ChevronDown
                 size={13}
@@ -79,7 +83,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-14 hidden h-[calc(100vh-56px)] w-64 shrink-0 overflow-y-auto border-r border-[var(--color-border)] md:block">
+    <aside className="sticky top-14 hidden h-[calc(100vh-56px)] w-56 shrink-0 overflow-y-auto border-r border-[var(--color-border)] md:block bg-[var(--color-surface)]">
       <SidebarContent />
     </aside>
   );

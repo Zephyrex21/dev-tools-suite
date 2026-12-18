@@ -1,11 +1,11 @@
 .core-art {position:relative;isolation:isolate}
-.core-art svg:first-child {display:block;width:100%;overflow:visible}
-.core-art:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#6ddfff30,transparent 66%)}
-.dark .core-art:before {background:radial-gradient(ellipse,#5436ed57,transparent 68%)}
-.core-stack {transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .55s ease-out}
+.core-art > svg {display:block;width:100%;overflow:visible}
+.core-art:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#b1aaff44,transparent 66%)}
+.dark .core-art:before {background:radial-gradient(ellipse,#006b9657,transparent 68%)}
+.core-stack {transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .56s ease-out}
 .wafer,.satellite {filter:drop-shadow(0 10px 12px #372eab30)}
-.wafer-2,.satellite {animation:levitate 5s ease-in-out infinite}
-.wafer-1 {animation:levitate 5s -.6s ease-in-out infinite;--lift:-7px}
+.wafer-2,.satellite {animation:levitate 3s ease-in-out infinite}
+.wafer-1 {animation:levitate 6s -.6s ease-in-out infinite;--lift:-7px}
 .satellite {--lift:-6px}
 .signal {stroke-dasharray:12 88;animation:transfer 3s linear infinite}
 .glint {stroke-dasharray:6 44;animation:transfer 8s linear infinite}
@@ -19,4 +19,47 @@
 @media(prefers-reduced-motion:reduce){
   .core-art * {animation:none!important}
   .core-stack {transform:none;transition:none}
+}
+/* Porcelain, blue iris and pink opal */
+.core-art {
+  --sky:#a0f3ff; --blue:#558bff; --deep:#5142df; --purple:#9754ec;
+  --rose:#ffbcdc; --shade:#4836b9; --shine:#f6fdff; --trace:#8685df;
+  --spark:#119dc8; --idle:#5945c9;
+}
+/* Deep ocean glass with turquoise highlights */
+.dark .core-art {
+  --sky:#85fff0; --blue:#008aaf; --deep:#153589; --purple:#3374ed;
+  --rose:#64fff2; --shade:#062756; --shine:#8bf6ff; --trace:#3383b5;
+  --spark:#4affdb; --idle:#77eaf7;
+}
+.dark .core-art .satellite,.dark .core-art .wafer {filter:drop-shadow(0 8px 13px #00c4ff35)}
+.core-art .orbit {animation:core-turn 28s linear infinite}
+.core-art .mote {animation:core-float 4.6s ease-in-out infinite}
+.core-art .glyph {animation:swap-glyph 12s ease-in-out infinite}
+.core-art .node-on {animation:node-fill 12s ease-in-out infinite}
+.core-art .node-icon {animation:node-ink 12s ease-in-out infinite}
+.core-art .node-wave {animation:node-wave 12s ease-out infinite}
+.core-art .packet {stroke-dasharray:21 100;animation:node-transfer 12s linear infinite}
+.core-art .sheen {animation:core-sweep 3s ease-in-out infinite}
+.core-art .echo-ring {animation:core-echo 3s ease-out infinite}
+.core-art .ray {stroke-dasharray:6 62;animation:core-rise 1.5s linear infinite}
+.core-art .wafer-2 {--lift:-22px}
+@keyframes core-rise {to{stroke-dashoffset:-68}}
+@keyframes core-turn {to{transform:rotate(360deg)}}
+@keyframes core-float {0%,100%{opacity:.15;transform:translateY(6px)}50%{opacity:.96;transform:translateY(-9px)}}
+@keyframes node-wave {0%{opacity:0;transform:scale(.85)}3%{opacity:.65}12%,100%{opacity:0;transform:scale(1.85)}}
+@keyframes node-fill {0%,25%,100%{opacity:0}3%,22%{opacity:1}}
+@keyframes node-ink {0%,25%,100%{color:var(--idle)}3%,22%{color:white}}
+@keyframes node-transfer {0%,1%{stroke-dashoffset:21;opacity:0}2%{opacity:1}8%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes swap-glyph {
+  0%,4%,32%,100%{opacity:0;transform:translateY(9px) scale(.65)}
+  7%,28%{opacity:1;transform:translateY(0) scale(1)}
+  31%{opacity:0;transform:translateY(-9px) scale(.65)}
+}
+@keyframes core-sweep {0%,20%{transform:translateX(0)}78%,100%{transform:translateX(490px)}}
+@keyframes core-echo {0%,19%{opacity:0;transform:scale(.35)}25%{opacity:.85}75%,100%{opacity:0;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .core-art :is(.node-on,.node-wave,.packet,.echo-ring,.glyph) {opacity:0}
+  .core-art .glyph:first-child {opacity:1}
+  .core-art .node-icon {color:var(--idle)}
 }

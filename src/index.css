@@ -140,10 +140,10 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 .eyeline,.editor-meta {font:500 11px var(--font-mono);letter-spacing:.11em;color:var(--violet);gap:8px}
 .stage h1 {font-size:clamp(44px,5.2vw,76px);line-height:1.06;font-weight:700;letter-spacing:-.068em;margin:22px 0}
 .stage p {max-width:470px;font-size:17px;line-height:1.62;color:var(--muted);text-wrap:pretty}
-.sculpture {position:relative;isolation:isolate}
-.sculpture:before {content:"";position:absolute;inset:-10%;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,#000 5%,transparent 70%);z-index:-1}
-.sculpture svg {width:100%;max-height:470px;filter:drop-shadow(0 14px 19px #6644ff30);animation:drift 12s ease-in-out infinite alternate}
-@keyframes drift {from{transform:rotate(-13deg)}to{transform:translateY(-8px) rotate(6deg)}}
+
+
+
+
 .lookup {border:1px solid var(--color-border-strong);border-radius:13px;background:var(--paper);color:var(--muted);padding:12px 16px;gap:12px;font-size:14px;width:100%;transition:border-color .2s}
 .lookup:hover {border-color:var(--violet)}
 .lookup kbd {margin-left:auto;border:1px solid var(--line);background:var(--color-bg);font-size:11px;padding:3px 7px;border-radius:6px}
@@ -186,7 +186,7 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 @container (width < 720px) {#main-content .grid.md\:grid-cols-2 {grid-template-columns:minmax(0,1fr)}}
 @media(max-width:850px){
   .stage {grid-template-columns:1fr;padding-block:54px}
-  .sculpture {position:absolute;right:-130px;width:390px;opacity:.16;pointer-events:none}
+
   .stage h1 {font-size:clamp(37px,9vw,62px)}
   .stage p {font-size:15px}
   .shelf {padding-block:32px}
@@ -201,4 +201,4 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
   .suggestions {gap:12px;font-size:12px}
 }
 @media(max-width:440px){.lookup kbd {display:none}.shelf h2 {font-size:23px}}
-@media(prefers-reduced-motion:reduce){.sculpture svg {animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

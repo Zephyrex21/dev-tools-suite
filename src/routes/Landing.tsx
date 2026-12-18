@@ -1,3 +1,4 @@
+import { HeroCore } from "../components/HeroCore";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, ArrowRight, Lock } from "lucide-react";
@@ -10,15 +11,6 @@ import { FaqItem } from "../components/FaqItem";
 
 const featured = ["/json/formatter","/jwt/validator","/encoding/base64","/identity/uuid","/encoding/regex","/security/hash"]
   .flatMap(path=>tools.filter(t=>t.path===path));
-
-// A twisted ring of elliptical cross sections, rendered without a canvas or animation loop.
-const sculpture = Array.from({length:128},(_,i)=>{
-  const angle = i * 360 / 128;
-  const phase = angle * Math.PI / 180;
-  return <ellipse key={i} rx={66+18*Math.cos(3*phase)} ry="46"
-    transform={"rotate("+angle+") translate(118 0) rotate("+(angle*1.5)+")"}
-    stroke={"hsl("+(234+44*Math.sin(phase+1))+" 92% 65%)"}/>;
-});
 
 const faqs = [
   {
@@ -75,9 +67,7 @@ export default function Landing() {
             </button>
             <div className="suggestions">{featured.slice(0,3).map(t=><Link key={t.id} to={t.path}>{t.category==="encoding"?"Base64":t.category.toUpperCase()+" "+t.name}</Link>)}</div>
           </div>
-          <div className="sculpture" aria-hidden="true">
-            <svg viewBox="-225 -220 450 440" fill="none" strokeWidth="1.35">{sculpture}</svg>
-          </div>
+          <HeroCore/>
         </div>
       </section>
       <section className="frame shelf" id="features">

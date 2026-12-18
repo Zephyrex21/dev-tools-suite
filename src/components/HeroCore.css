@@ -1,0 +1,22 @@
+.core-art {position:relative;isolation:isolate}
+.core-art svg:first-child {display:block;width:100%;overflow:visible}
+.core-art:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#6ddfff30,transparent 66%)}
+.dark .core-art:before {background:radial-gradient(ellipse,#5436ed57,transparent 68%)}
+.core-stack {transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .55s ease-out}
+.wafer,.satellite {filter:drop-shadow(0 10px 12px #372eab30)}
+.wafer-2,.satellite {animation:levitate 5s ease-in-out infinite}
+.wafer-1 {animation:levitate 5s -.6s ease-in-out infinite;--lift:-7px}
+.satellite {--lift:-6px}
+.signal {stroke-dasharray:12 88;animation:transfer 3s linear infinite}
+.glint {stroke-dasharray:6 44;animation:transfer 8s linear infinite}
+.energy {animation:charge 5s ease-in-out infinite}
+@keyframes transfer {to{stroke-dashoffset:-100}}
+@keyframes charge {0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes levitate {0%,100%{transform:translateY(4px)}50%{transform:translateY(var(--lift,-15px))}}
+@media(max-width:850px){
+  .core-art {width:min(88%,390px);margin:18px auto -28px;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .core-art * {animation:none!important}
+  .core-stack {transform:none;transition:none}
+}

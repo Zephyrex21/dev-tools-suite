@@ -8,7 +8,7 @@ import { siteConfig } from "../lib/siteConfig";
 import { LandingNav } from "../components/LandingNav";
 import { CommandPalette } from "../components/CommandPalette";
 import { ToolCards } from "../components/ToolCards";
-import { FaqItem } from "../components/FaqItem";
+import { LandingFaq } from "../components/LandingFaq";
 
 const featured = ["/json/formatter","/jwt/validator","/encoding/base64","/identity/uuid","/encoding/regex","/security/hash"]
   .flatMap(path=>tools.filter(t=>t.path===path));
@@ -19,33 +19,6 @@ function recommend(previous: string[] = []) {
   for(let i=groups.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[groups[i],groups[j]]=[groups[j],groups[i]];}
   return groups.slice(0,6).map(c=>{const options=pool.filter(t=>t.category===c);return options[Math.floor(Math.random()*options.length)]});
 }
-
-const faqs = [
-  {
-    q: "Is SYNTRA actually free?",
-    a: "Yes — entirely. It's a static site with no backend, so there's no server cost tied to your usage and nothing to subscribe to.",
-  },
-  {
-    q: "Does any of my data get sent to a server?",
-    a: "Your local tools process files and text on your device. The optional API Request Playground is the exception: it sends an HTTP request to your selected destination only when you explicitly run it.",
-  },
-  {
-    q: "What is the JWT Fuzzer, and is it safe to use?",
-    a: "It generates mutated tokens covering known JWT attack vectors (alg:none, RS/HS confusion, jku injection, and more) so you can test whether your own verifier rejects them. It's a defensive testing tool, intended for your own systems.",
-  },
-  {
-    q: "What JWT algorithms are supported?",
-    a: "HS256/384/512 for HMAC signing and verification, plus RS256/384/512 and ES256/384/512 for RSA/EC key pairs — generated with the Web Crypto API.",
-  },
-  {
-    q: "Can I self-host this?",
-    a: "Yes. It's a static Vite build with no environment variables or API keys required — deploy the dist/ folder anywhere that serves static files.",
-  },
-  {
-    q: "Should I use this for production secrets?",
-    a: "The cryptography itself uses standard, audited primitives (Web Crypto API), but always evaluate any client-side tool against your own security requirements before handling highly sensitive production secrets.",
-  },
-];
 
 export default function Landing() {
   const [open, setOpen] = useState(false);
@@ -88,10 +61,7 @@ export default function Landing() {
         </section>
       <LandingCategories/>
       <LandingWorkflows/>
-      <section id="faq" className="frame shelf faq-grid">
-        <h2>Common questions</h2>
-        <div>{faqs.map(f=><FaqItem key={f.q} question={f.q} answer={f.a}/>)}</div>
-      </section>
+      <LandingFaq/>
     </main>
     <footer className="frame bar py-7">
       <img src="/favicon.svg" alt="SYNTRA" width="32" height="32"/>

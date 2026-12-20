@@ -173,7 +173,6 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 .chip-row a {padding:7px 13px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--muted);background:var(--paper)}
 .chip-row small {margin-left:5px}
 .chip-row a[aria-current],.chip-row a:hover {background:var(--color-accent-soft);color:var(--violet);border-color:var(--violet)}
-.faq-grid {display:grid;grid-template-columns:1fr 2fr;gap:24px}
 .tool-rail>a {gap:10px;padding:10px 12px;font-size:14px;font-weight:500;border-radius:10px}
 .tool-rail>a:hover,.tool-rail button:hover {background:var(--color-surface-2)}
 .tool-rail svg {color:var(--violet)}
@@ -190,7 +189,6 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
   .stage h1 {font-size:clamp(37px,9vw,62px)}
   .stage p {font-size:15px}
   .shelf {padding-block:32px}
-  .faq-grid {grid-template-columns:1fr}
   .desktop-links {display:none}
   .mast .frame>a:first-child {margin-right:auto}
   .bar {gap:10px;font-size:13px}
@@ -277,21 +275,19 @@ html[data-theme-transition=active]::view-transition-new(root){animation:theme-re
 .category-group-heading span{font:500 11px var(--font-mono);color:var(--muted)}
 .category-group-heading::after{content:"";height:1px;background:var(--line);flex:1}
 .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.category-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:18px;min-height:147px;padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--paper);transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .28s}
-.category-tile::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 5% 0%,var(--group-soft),transparent 75%);opacity:.52;transition:opacity .3s}
-.category-tile::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,transparent 35%,color-mix(in srgb,var(--group-color) 8%,transparent) 50%,transparent 65%);transform:translateX(-110%);transition:transform .65s}
+/* Quiet, precise category interactions: no lift, shimmer or rotating icons. */
+.category-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:18px;min-height:147px;padding:16px;border:1px solid var(--line);border-radius:17px;background:var(--paper);transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease}
+.category-tile::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 5% 0%,var(--group-soft),transparent 75%);opacity:.46}
 .category-tile-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.category-tile .tile-icon{width:43px;height:43px;color:var(--group-color);background:var(--group-soft);border:1px solid color-mix(in srgb,var(--group-color) 12%,transparent);transition:transform .32s cubic-bezier(.2,.75,.25,1.3)}
+.category-tile .tile-icon{width:43px;height:43px;color:var(--group-color);background:var(--group-soft);border:1px solid color-mix(in srgb,var(--group-color) 12%,transparent)}
 .category-count{font:500 10px var(--font-mono);color:var(--muted);white-space:nowrap}
 .category-tile-body{padding-right:15px}
-.category-tile strong{display:block;font-size:14px;font-weight:650;letter-spacing:-.025em}
+.category-tile strong{display:block;font-size:14px;font-weight:650;letter-spacing:-.025em;transition:color .22s ease}
 .category-tile small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:5px}
-.category-arrow{position:absolute;right:13px;bottom:16px;color:var(--group-color);opacity:.55;transition:transform .25s,opacity .25s}
-.category-tile:is(:hover,:focus-visible){transform:translateY(-4px);border-color:color-mix(in srgb,var(--group-color) 52%,var(--line));box-shadow:0 12px 28px color-mix(in srgb,var(--group-color) 13%,transparent)}
-.category-tile:is(:hover,:focus-visible)::before{opacity:1}
-.category-tile:is(:hover,:focus-visible)::after{transform:translateX(110%)}
-.category-tile:is(:hover,:focus-visible) .tile-icon{transform:translateY(-2px) rotate(-7deg) scale(1.06)}
-.category-tile:is(:hover,:focus-visible) .category-arrow{transform:translate(2px,-2px);opacity:1}
+.category-arrow{position:absolute;right:13px;bottom:16px;color:var(--group-color);opacity:.55;transition:opacity .22s ease}
+.category-tile:is(:hover,:focus-visible){border-color:color-mix(in srgb,var(--group-color) 40%,var(--line));background:color-mix(in srgb,var(--paper) 94%,var(--group-soft));box-shadow:0 3px 12px color-mix(in srgb,var(--color-ink) 5%,transparent)}
+.category-tile:is(:hover,:focus-visible) strong{color:var(--group-color)}
+.category-tile:is(:hover,:focus-visible) .category-arrow{opacity:1}
 .workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .workflow-card{padding:23px;position:relative;border:1px solid var(--line);border-radius:21px;background:radial-gradient(ellipse at 0% 0%,var(--group-soft),transparent 65%),var(--paper);transition:transform .25s,box-shadow .25s,border-color .25s;display:flex;flex-direction:column;align-items:flex-start}
 .workflow-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-raised);border-color:color-mix(in srgb,var(--group-color) 38%,var(--line))}
@@ -308,3 +304,46 @@ html[data-theme-transition=active]::view-transition-new(root){animation:theme-re
 @media(max-width:520px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-grid .category-tile{grid-column:span 1;padding:12px;gap:12px;min-height:125px}.category-grid .category-tile:last-child{grid-column:1/-1;min-height:108px}.category-tile strong{font-size:13px}.category-tile small{font-size:11px}.category-tile .tile-icon{width:36px;height:36px}.category-tile .tile-icon svg{width:18px}.discovery-heading{align-items:flex-start;flex-direction:column;gap:10px}.category-groups{gap:21px}.workflow-card{padding:18px}.theme-switch{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.category-tile:is(:hover,:focus-visible),.category-tile:is(:hover,:focus-visible) .tile-icon,.category-tile:is(:hover,:focus-visible) .category-arrow,.workflow-card:hover,.theme-switch:hover,.workflow-steps a:hover{transform:none}}
 :root[data-motion=reduced] :is(.category-tile,.tile-icon,.category-arrow,.workflow-card,.theme-switch,.workflow-steps a):is(:hover,:focus-visible){transform:none}
+
+/* A calm, grouped FAQ with an accessible single-open accordion. */
+.faq-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(32px,7vw,96px);align-items:start;padding-block:64px}
+.faq-intro{position:sticky;top:105px}
+.faq-intro h2{font-size:clamp(28px,3.2vw,42px);line-height:1.13;letter-spacing:-.055em}
+.faq-intro p{max-width:310px;margin-top:14px;font-size:14px;line-height:1.7;color:var(--muted)}
+.faq-source{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--violet);margin-top:24px}
+.faq-source:hover{text-decoration:underline;text-underline-offset:4px}
+.faq-groups{display:grid;gap:24px;min-width:0}
+.faq-group-title{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:13px;font-weight:650;color:var(--muted)}
+.faq-group-title svg{color:var(--violet)}
+.faq-group-items{border:1px solid var(--line);background:var(--paper);border-radius:17px;overflow:hidden}
+.faq-item+.faq-item{border-top:1px solid var(--line)}
+.faq-item{transition:background-color .2s ease}
+.faq-item[data-open=true]{background:color-mix(in srgb,var(--color-accent-soft) 24%,var(--paper))}
+.faq-question{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:18px 20px;text-align:left;font-size:14px;line-height:1.5;font-weight:600;color:var(--color-ink);transition:color .2s ease,background-color .2s ease;border-radius:0}
+.faq-question:hover{background:color-mix(in srgb,var(--color-accent-soft) 22%,transparent)}
+.faq-item[data-open=true] .faq-question{color:var(--violet)}
+.faq-question:focus-visible{outline-offset:-3px}
+.faq-chevron{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border:1px solid var(--line);border-radius:8px;color:var(--muted);transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+.faq-chevron svg{transition:transform .24s ease}
+.faq-item[data-open=true] .faq-chevron{background:var(--color-accent-soft);color:var(--violet);border-color:transparent}
+.faq-item[data-open=true] .faq-chevron svg{transform:rotate(180deg)}
+.faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s ease,opacity .18s ease}
+.faq-item[data-open=true] .faq-answer{grid-template-rows:1fr;opacity:1}
+.faq-answer>div{min-height:0;overflow:hidden}
+.faq-answer p{margin:0;padding:0 52px 20px 20px;color:var(--muted);font-size:13.5px;line-height:1.75}
+@media(max-width:800px){.faq-layout{grid-template-columns:minmax(0,1fr);gap:27px;padding-block:40px}.faq-intro{position:static}.faq-intro p{max-width:none}.faq-source{margin-top:14px}}
+@media(max-width:520px){.faq-question{padding:15px;font-size:13px}.faq-answer p{padding:0 15px 17px;font-size:13px}}
+
+/* Workspace scrollbars are slim and low contrast until interaction. */
+:root:has(.workspace-shell),.workspace-shell,.workspace-shell *{
+  --workspace-thumb:color-mix(in srgb,var(--color-ink-faint) 24%,transparent);
+  scrollbar-width:thin;scrollbar-color:var(--workspace-thumb) transparent
+}
+.workspace-shell *:hover,.workspace-shell *:focus-within{
+  scrollbar-color:color-mix(in srgb,var(--color-ink-faint) 48%,transparent) transparent
+}
+:root:has(.workspace-shell)::-webkit-scrollbar,.workspace-shell::-webkit-scrollbar,.workspace-shell *::-webkit-scrollbar{width:5px;height:5px}
+:root:has(.workspace-shell)::-webkit-scrollbar-thumb,.workspace-shell::-webkit-scrollbar-thumb,.workspace-shell *::-webkit-scrollbar-thumb{background:var(--workspace-thumb);border-radius:10px}
+.workspace-shell *::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--color-ink-faint) 55%,transparent)}
+:root:has(.workspace-shell)::-webkit-scrollbar-track,.workspace-shell *::-webkit-scrollbar-track{background:transparent}
+@media(forced-colors:active){:root:has(.workspace-shell),.workspace-shell,.workspace-shell *{scrollbar-color:auto;scrollbar-width:auto}}

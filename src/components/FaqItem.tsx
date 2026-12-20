@@ -1,25 +1,38 @@
-import { useState } from "react";
-import { Plus } from "lucide-react";
+import { useId } from "react";
+import { ChevronDown } from "lucide-react";
 
-export function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
+interface FaqItemProps {
+  question: string;
+  answer: string;
+  open: boolean;
+  onToggle: () => void;
+}
+
+export function FaqItem({ question, answer, open, onToggle }: FaqItemProps) {
+  const id = useId();
   return (
-    <div className="border-b border-[var(--color-border)] py-5">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        className="focus-ring flex w-full items-center justify-between gap-4 text-left"
+    <div className="faq-item" data-open={open}>
+      <h4>
+        <button
+          id={id + "-question"}
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={id + "-answer"}
+          className="faq-question focus-ring"
+        >
+          <span>{question}</span>
+          <span className="faq-chevron" aria-hidden="true"><ChevronDown size={17} strokeWidth={1.8}/></span>
+        </button>
+      </h4>
+      <div
+        id={id + "-answer"}
+        role="region"
+        aria-labelledby={id + "-question"}
+        aria-hidden={!open}
+        className="faq-answer"
       >
-        <span className="text-[15px] font-medium text-[var(--color-ink)]">{question}</span>
-        <Plus
-          size={18}
-          className={`shrink-0 text-[var(--color-ink-faint)] transition-transform duration-200 ${open ? "rotate-45" : ""}`}
-        />
-      </button>
-      <div className={`grid overflow-hidden transition-all duration-200 ${open ? "grid-rows-[1fr] mt-3" : "grid-rows-[0fr]"}`}>
-        <div className="min-h-0 overflow-hidden">
-          <p className="text-[14.5px] leading-relaxed text-[var(--color-ink-dim)]">{answer}</p>
-        </div>
+        <div><p>{answer}</p></div>
       </div>
     </div>
   );

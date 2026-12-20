@@ -38,7 +38,7 @@ export function Layout() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)]">
+    <div className="workspace-shell min-h-screen bg-[var(--color-bg)]">
       <a
         href="#main-content"
         className="focus-ring sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--color-accent-strong)] focus:px-4 focus:py-2 focus:text-white"
@@ -102,3 +102,4 @@ export function Layout() {
     </div>
   );
 }
+

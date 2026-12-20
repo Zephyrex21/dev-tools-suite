@@ -202,3 +202,17 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 }
 @media(max-width:440px){.lookup kbd {display:none}.shelf h2 {font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.syntra-brand {display:inline-flex;align-items:center;gap:9px;flex-shrink:0;font-size:18px;font-weight:800;letter-spacing:.105em;color:var(--color-ink)}
+.syntra-brand img {transition:transform .22s ease}
+.syntra-brand:hover img {transform:translateY(-2px)}
+@media (max-width:639px) {
+  .syntra-brand {font-size:15px;gap:6px}
+  .syntra-brand img {width:32px;height:32px}
+  .mast .bar .lookup {margin:0 0 0 auto;flex:none;width:38px;justify-content:center;padding:10px}
+}
+@media (max-width:370px) {
+  .mast .bar {gap:6px}
+  .mast .primary-link {padding:10px}
+  .mast .primary-link svg {display:none}
+}

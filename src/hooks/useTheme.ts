@@ -10,18 +10,20 @@ function getInitialTheme(): Theme {
   return "light";
 }
 
+function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  try { localStorage.setItem("devkit-theme", theme); } catch { /* Session theme only. */ }
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "dark") root.classList.add("dark");
-    else root.classList.remove("dark");
-    try { localStorage.setItem("devkit-theme", theme); } catch { /* Session theme only. */ }
-  }, [theme]);
+  useEffect(() => { applyTheme(theme); }, [theme]);
 
   const toggle = useCallback(() => {
-    setTheme((t) => (t === "dark" ? "light" : "dark"));
+    const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    applyTheme(next);
+    setTheme(next);
   }, []);
 
   return { theme, toggle };

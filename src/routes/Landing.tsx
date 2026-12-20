@@ -1,9 +1,9 @@
 import { HeroCore } from "../components/HeroCore";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ArrowRight, Lock, RefreshCw, ArrowUpRight } from "lucide-react";
-import { categories, tools } from "../lib/tools";
-import { categoryIcons } from "../lib/categoryIcons";
+import { Search, ArrowRight, Lock, RefreshCw } from "lucide-react";
+import { tools } from "../lib/tools";
+import { LandingCategories, LandingWorkflows } from "../components/LandingDiscovery";
 import { siteConfig } from "../lib/siteConfig";
 import { LandingNav } from "../components/LandingNav";
 import { CommandPalette } from "../components/CommandPalette";
@@ -86,10 +86,8 @@ export default function Landing() {
         <div className="section-line"><h2>Discover a tool</h2><div className="flex flex-wrap items-center gap-4"><button className="inline-flex items-center" onClick={()=>setRecommended(recommend(recommended.map(t=>t.id)))}><RefreshCw size={15}/> Shuffle</button><Link to="/app">All {tools.length} tools <ArrowRight size={16}/></Link></div></div>
         <ToolCards items={recommended} preview/>
         </section>
-      <section className="frame shelf" id="categories">
-        <div className="section-line"><div><h2>Explore by category</h2><p className="text-sm text-[var(--muted)] mt-2">Find the right workspace for your next task.</p></div><Link to="/app">Browse workspace <ArrowRight size={16}/></Link></div>
-        <div className="category-grid">{categories.map(c=>{const Icon=categoryIcons[c.id];return <Link className="category-tile" key={c.id} to={"/app?category="+c.id}><span className="tile-icon" data-group={c.id}><Icon size={20}/></span><span><strong>{c.shortLabel}</strong><small>{tools.filter(t=>t.category===c.id).length} tools</small></span><ArrowUpRight size={15} className="ml-auto opacity-50"/></Link>})}</div>
-      </section>
+      <LandingCategories/>
+      <LandingWorkflows/>
       <section id="faq" className="frame shelf faq-grid">
         <h2>Common questions</h2>
         <div>{faqs.map(f=><FaqItem key={f.q} question={f.q} answer={f.a}/>)}</div>

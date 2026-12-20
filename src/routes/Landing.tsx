@@ -60,7 +60,9 @@ export default function Landing() {
         <div className="frame stage">
           <div className="relative z-10">
             <div className="eyeline"><Lock size={13}/> SYNTRA &nbsp; / &nbsp; LOCAL WORKSPACE</div>
-            <h1>Build smarter.<br/><span className="text-premium-gradient">Stay in flow.</span></h1>
+            <h1 className="hero-title">Build smarter.<br/><span className="sr-only">Stay in flow.</span><span className="hero-phrases" aria-hidden="true">
+              {["Stay in flow.","Debug faster.","Create freely.","Ship with ease."].map((phrase,index)=><span key={phrase} className="text-premium-gradient hero-phrase" style={{animationDelay:index*4+"s"}}>{phrase}</span>)}
+            </span></h1>
             <p>{tools.length} free developer tools to format, debug, convert and create. One private workspace, entirely in your browser.</p>
             <button className="lookup hero-lookup" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
               <Search size={20}/>Find a tool…<kbd>Ctrl / ⌘ K</kbd>

@@ -227,3 +227,19 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 :root[data-accent=emerald] {--color-accent:#087c60;--color-accent-strong:#087353;--color-accent-soft:#d7f6e9}
 .dark[data-accent=emerald] {--color-accent:#69e1b9;--color-accent-strong:#087353;--color-accent-soft:#143d34}
 :root[data-motion=reduced] *, :root[data-motion=reduced] *::before, :root[data-motion=reduced] *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* Keep a stable heading height while phrases cycle. */
+.hero-phrases {display:inline-grid;vertical-align:top;max-width:100%;padding-bottom:.1em}
+.hero-phrase {grid-area:1/1;opacity:0;animation:hero-phrase-cycle 16s linear infinite;will-change:opacity,transform}
+.hero-phrase:first-child {opacity:1;animation-delay:0s}
+@keyframes hero-phrase-cycle {
+  0% {opacity:0;transform:translateY(.13em);filter:blur(3px)}
+  3%,21% {opacity:1;transform:translateY(0);filter:blur(0)}
+  25%,100% {opacity:0;transform:translateY(-.10em);filter:blur(2px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-phrase {animation:none!important;opacity:0;transform:none;filter:none}
+  .hero-phrase:first-child {opacity:1}
+}
+:root[data-motion=reduced] .hero-phrase {animation:none!important;opacity:0;transform:none;filter:none}
+:root[data-motion=reduced] .hero-phrase:first-child {opacity:1}

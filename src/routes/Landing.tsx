@@ -60,8 +60,8 @@ export default function Landing() {
         <div className="frame stage">
           <div className="relative z-10">
             <div className="eyeline"><Lock size={13}/> SYNTRA &nbsp; / &nbsp; LOCAL WORKSPACE</div>
-            <h1>Developer tools.<br/><span className="text-premium-gradient">On your device.</span></h1>
-            <p>Format JSON, verify tokens and generate keys with {tools.length} free tools. No uploads or accounts.</p>
+            <h1>Build smarter.<br/><span className="text-premium-gradient">Stay in flow.</span></h1>
+            <p>{tools.length} free developer tools to format, debug, convert and create. One private workspace, entirely in your browser.</p>
             <button className="lookup hero-lookup" aria-haspopup="dialog" onClick={()=>setOpen(true)}>
               <Search size={20}/>Find a tool…<kbd>Ctrl / ⌘ K</kbd>
             </button>

@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { HighlightedJson } from "./HighlightedJson";
 
-const CODE_TEXT_CLASSES = "font-mono text-[13px] leading-relaxed whitespace-pre";
+const CODE_TEXT_CLASSES = "font-mono text-[length:var(--editor-size,13px)] leading-relaxed whitespace-pre";
 
 // tabSize needs the -moz- prefix for older Firefox; WebkitTextFillColor is
 // required on Safari, which doesn't fully honor `color: transparent` on

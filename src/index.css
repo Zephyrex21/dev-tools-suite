@@ -220,3 +220,10 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 .syntra-demo-motion {animation:syntra-sample .5s ease both;}
 @keyframes syntra-sample {from{opacity:0;transform:translateY(var(--demo-y,12px))}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.syntra-demo-motion{animation:none}}
+
+.syntra-resize {resize:vertical;overflow:hidden;min-height:140px;max-height:80vh}
+:root[data-accent=ocean] {--color-accent:#1264c7;--color-accent-strong:#1159ac;--color-accent-soft:#e2f0ff}
+.dark[data-accent=ocean] {--color-accent:#6dbdff;--color-accent-strong:#176dc0;--color-accent-soft:#172e49}
+:root[data-accent=emerald] {--color-accent:#087c60;--color-accent-strong:#087353;--color-accent-soft:#d7f6e9}
+.dark[data-accent=emerald] {--color-accent:#69e1b9;--color-accent-strong:#087353;--color-accent-soft:#143d34}
+:root[data-motion=reduced] *, :root[data-motion=reduced] *::before, :root[data-motion=reduced] *::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

@@ -36,13 +36,19 @@ export function Panel({
   showLineNumbers,
   downloadFilename,
 }: PanelProps) {
+  const [find,setFind]=useState("");
+  const [replacement,setReplacement]=useState("");
+  const [fileError,setFileError]=useState("");
   const [expanded, setExpanded] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isEditable = !readOnly && !!onChange;
 
   function loadFile(file: File) {
+    setFileError("");
+    if(file.size>5*1024*1024){setFileError("Text file exceeds 5 MB.");return;}
     const reader = new FileReader();
+    reader.onerror=()=>setFileError("Unable to read file.");
     reader.onload = () => {
       if (typeof reader.result === "string") onChange?.(reader.result);
     };
@@ -104,8 +110,18 @@ export function Panel({
         </div>
       </div>
 
+      <details className="border-b border-[var(--line)] px-3 py-2 text-xs">
+        <summary className="cursor-pointer">Find {isEditable?"and replace":""}</summary>
+        <div className="flex flex-wrap gap-2 mt-2 items-center">
+          <input className="lookup max-w-[200px]" aria-label={"Find in "+label} placeholder="Find text" value={find} onChange={e=>setFind(e.target.value)}/>
+          {find && <span>{value.split(find).length-1} matches</span>}
+          {isEditable && <><input className="lookup max-w-[200px]" aria-label={"Replacement in "+label} placeholder="Replacement" value={replacement} onChange={e=>setReplacement(e.target.value)}/>
+          <button type="button" disabled={!find} onClick={()=>{if(find)onChange?.(value.split(find).join(replacement));}} className="rounded-lg border border-[var(--line)] px-3 py-2">Replace all</button></>}
+        </div>
+      </details>
+      {fileError&&<p role="alert" className="p-3 text-[var(--color-bad)]">{fileError}</p>}
       {monospace ? (
-        <div className={expanded?"h-[65dvh]":minHeight.replace(/^min-h-/, "h-")}>
+        <div className={"syntra-resize "+(expanded?"h-[65dvh]":minHeight.replace(/^min-h-/, "h-"))}>
           <CodeArea label={label}
             value={value}
             onChange={onChange}

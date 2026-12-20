@@ -3,11 +3,11 @@ import { useCallback, useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 function getInitialTheme(): Theme {
-  const stored = localStorage.getItem("devkit-theme");
-  if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  try {
+    const stored = localStorage.getItem("devkit-theme");
+    if (stored === "light" || stored === "dark") return stored;
+  } catch { /* Storage may be disabled. */ }
+  return "light";
 }
 
 export function useTheme() {
@@ -17,7 +17,7 @@ export function useTheme() {
     const root = document.documentElement;
     if (theme === "dark") root.classList.add("dark");
     else root.classList.remove("dark");
-    localStorage.setItem("devkit-theme", theme);
+    try { localStorage.setItem("devkit-theme", theme); } catch { /* Session theme only. */ }
   }, [theme]);
 
   const toggle = useCallback(() => {

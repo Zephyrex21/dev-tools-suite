@@ -22,21 +22,25 @@ export function HeroCore() {
     <svg viewBox="0 0 600 500" fill="none">
       <defs>
         <linearGradient id="crystal" x2=".94" y2=".54">
-          {["sky","blue","deep","purple","rose"].map((tone,i)=>
-            <stop key={tone} offset={i/4} stopColor={"var(--"+tone+")"}/>)}
+          {["shine","sky","blue","purple","rose","peach"].map((tone,i)=>
+            <stop key={tone} offset={i/5} stopColor={"var(--"+tone+")"}/>)}
         </linearGradient>
         <linearGradient id="rim">
-          {["sky","blue","shade","shine","deep","shade","purple"].map((tone,i)=>
+          {["sky","blue","purple","shine","deep","rose","peach"].map((tone,i)=>
             <stop key={i} offset={i/6} stopColor={"var(--"+tone+")"}/>)}
         </linearGradient>
         <linearGradient id="glass" x2=".2" y2="1">
-          <stop stopColor="var(--shine)"/><stop offset=".5" stopColor="var(--blue)" stopOpacity=".42"/>
-          <stop offset="1" stopColor="var(--purple)" stopOpacity=".68"/>
+          <stop stopColor="var(--shine)"/><stop offset=".5" stopColor="var(--blue)" stopOpacity=".37"/>
+          <stop offset="1" stopColor="var(--purple)" stopOpacity=".52"/>
         </linearGradient>
         <linearGradient id="reflection" x2="1" y2=".2">
           <stop stopColor="white" stopOpacity="0"/><stop offset=".5" stopColor="white" stopOpacity=".46"/>
           <stop offset="1" stopColor="white" stopOpacity="0"/>
         </linearGradient>
+        <radialGradient id="pearl-reflection" cx=".18" cy=".12" r=".85"><stop stopColor="#fff" stopOpacity=".94"/><stop offset=".47" stopColor="#fff" stopOpacity=".16"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
+        <linearGradient id="polished-edge" x2="1" y2="1"><stop stopColor="var(--shine)"/><stop offset=".25" stopColor="white" stopOpacity=".96"/><stop offset=".54" stopColor="var(--blue)" stopOpacity=".38"/><stop offset=".8" stopColor="white" stopOpacity=".86"/><stop offset="1" stopColor="var(--rose)"/></linearGradient>
+        <radialGradient id="floor-light"><stop stopColor="var(--purple)" stopOpacity=".33"/><stop offset=".65" stopColor="var(--sky)" stopOpacity=".17"/><stop offset="1" stopColor="var(--sky)" stopOpacity="0"/></radialGradient>
+        <linearGradient id="node-glass" x2=".9" y2="1"><stop stopColor="var(--shine)" stopOpacity=".92"/><stop offset=".55" stopColor="var(--sky)" stopOpacity=".23"/><stop offset="1" stopColor="var(--rose)" stopOpacity=".55"/></linearGradient>
         <clipPath id="chip-face"><path d={diamond}/></clipPath>
         <linearGradient id="beam" x2="0" y2="1">
           <stop stopColor="var(--sky)" stopOpacity="0"/><stop offset="1" stopColor="var(--sky)" stopOpacity=".85"/>
@@ -50,6 +54,7 @@ export function HeroCore() {
       </defs>
       <rect width="600" height="500" fill="url(#lattice)" mask="url(#grid-fade)" opacity=".6"/>
       <ellipse cx="300" cy="338" rx="227" ry="120" fill="url(#aura)"/>
+      <ellipse cx="300" cy="418" rx="173" ry="38" fill="url(#floor-light)" className="floor-light"/>
       <g transform="translate(300 250)">
         <g transform="scale(1 .81)">
           <circle r="258" stroke="var(--trace)" opacity=".26" strokeDasharray="2 7"/>
@@ -83,8 +88,8 @@ export function HeroCore() {
         <g transform={"translate("+x+" "+y+")"}>
           <g className="satellite" style={{animationDelay:-i*1.1+"s"}}>
             <circle className="node-wave" style={phase(i)} r="29" stroke="var(--spark)" strokeWidth="2"/>
-            <rect x="-28" y="-28" width="56" height="56" rx="17" fill="var(--paper)" stroke="var(--line)"/>
-            <rect className="node-on" style={phase(i)} x="-28" y="-28" width="56" height="56" rx="17" fill="url(#crystal)" stroke="var(--shine)"/>
+            <rect x="-28" y="-28" width="56" height="56" rx="17" fill="url(#node-glass)" stroke="url(#polished-edge)" strokeWidth="1.5"/>
+            <rect className="node-on" style={phase(i)} x="-28" y="-28" width="56" height="56" rx="17" fill="url(#crystal)" stroke="url(#polished-edge)"/>
             <Icon x="-12" y="-12" size={24} strokeWidth={1.8} className="node-icon" style={phase(i)}/>
           </g>
         </g>
@@ -92,11 +97,13 @@ export function HeroCore() {
       <g className="core-stack">
         {[312,247,182].map((y,i)=><g key={y} transform={"translate(300 "+y+")"}>
           <g className={"wafer wafer-"+i}>
-            <path d={edge} fill="url(#rim)" opacity={i === 1 ? 0.72 : 1} stroke="var(--shine)"/>
-            <path d={diamond} fill={i===2?"url(#crystal)":"url(#glass)"} stroke="var(--shine)" strokeWidth="1.6"/>
-            <path d={diamond} transform="scale(.91)" stroke="white" strokeOpacity=".5"/>
+            <path d={edge} fill="url(#rim)" opacity={i === 1 ? 0.72 : 1} stroke="url(#polished-edge)" strokeWidth="1.4"/>
+            <path d={diamond} fill={i===2?"url(#crystal)":"url(#glass)"} stroke="url(#polished-edge)" strokeWidth="2"/>
+            <path d={diamond} fill="url(#pearl-reflection)" className="surface-reflection"/>
+            <path d={diamond} transform="scale(.91)" stroke="white" strokeOpacity=".72"/>
+            <path d={diamond} transform="scale(.96)" stroke="var(--shine)" strokeOpacity=".74" strokeWidth=".7"/>
             <path className="glint" d={diamond} pathLength="100" stroke="white" strokeWidth="3" strokeLinecap="round"/>
-            {i<2 ? <path d={diamond} transform="scale(.73)" fill="url(#crystal)" className="energy"/> :
+            {i<2 ? <path d={diamond} transform="scale(.73)" fill="url(#glass)" stroke="url(#polished-edge)" className="energy"/> :
               <g>
                 <g clipPath="url(#chip-face)">
                   <rect className="sheen" x="-300" y="-95" width="120" height="190" fill="url(#reflection)"/>
@@ -104,14 +111,14 @@ export function HeroCore() {
                 </g>
                 <g transform="matrix(1 .54 -1 .54 0 0)">
                   {nodes.map(({Icon},index)=><g key={index} className="glyph" style={phase(index)}>
-                    <Icon x="-37" y="-37" size={74} color="white" strokeWidth={2.3}/>
+                    <Icon x="-37" y="-37" size={74} color="var(--glyph)" strokeWidth={2.15}/>
                   </g>)}
                 </g>
               </g>}
             {i<2 && <g className="bridge">
               <path d="M-122 -85H122V0L0 69 -122 0Z" fill="url(#beam)" opacity=".55"/>
               {[-116,-87,-58,-29,0,29,58,87,116].map((x,k)=>
-                <path key={x} className="ray" style={{animationDelay:-k*.29+"s"}} stroke="var(--shine)" strokeWidth="1.5"
+                <path key={x} className="ray" style={{animationDelay:-k*.29+"s"}} stroke="var(--sky)" strokeWidth="1.5"
                   d={"M"+x+" "+(67-Math.abs(x)*.56)+"v-65"}/>)}
             </g>}
           </g>

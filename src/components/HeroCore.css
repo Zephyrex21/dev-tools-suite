@@ -1,9 +1,9 @@
 .core-art {position:relative;isolation:isolate}
 .core-art > svg {display:block;width:100%;overflow:visible}
-.core-art:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#b1aaff44,transparent 66%)}
+.core-art:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 44% 33%,#dcfaffaa,transparent 44%),radial-gradient(ellipse at 73% 56%,#f8d8ed7d,transparent 60%),radial-gradient(ellipse at 45% 70%,#d6cdfd77,transparent 64%)}
 .dark .core-art:before {background:radial-gradient(ellipse,#006b9657,transparent 68%)}
 .core-stack {transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .56s ease-out}
-.wafer,.satellite {filter:drop-shadow(0 10px 12px #372eab30)}
+.wafer,.satellite {filter:drop-shadow(0 13px 13px #746cbd25)}
 .wafer-2,.satellite {animation:levitate 3s ease-in-out infinite}
 .wafer-1 {animation:levitate 6s -.6s ease-in-out infinite;--lift:-7px}
 .satellite {--lift:-6px}
@@ -22,17 +22,17 @@
 }
 /* Porcelain, blue iris and pink opal */
 .core-art {
-  --sky:#a0f3ff; --blue:#558bff; --deep:#5142df; --purple:#9754ec;
-  --rose:#ffbcdc; --shade:#4836b9; --shine:#f6fdff; --trace:#8685df;
-  --spark:#119dc8; --idle:#5945c9;
+  --sky:#c9f8ff; --blue:#a9d5ff; --deep:#9598e7; --purple:#c4b3fa;
+  --rose:#ffd6eb; --peach:#ffe6cf; --shade:#a3a1e4; --shine:#fff; --trace:#a5a2dd;
+  --spark:#35b9cf; --idle:#6256a6; --glyph:#525089; --active-icon:#4e498b;
 }
 /* Deep ocean glass with turquoise highlights */
 .dark .core-art {
-  --sky:#85fff0; --blue:#008aaf; --deep:#153589; --purple:#3374ed;
-  --rose:#64fff2; --shade:#062756; --shine:#8bf6ff; --trace:#3383b5;
-  --spark:#4affdb; --idle:#77eaf7;
+  --sky:#b4fff4; --blue:#5fa4dd; --deep:#25488c; --purple:#8978e1;
+  --rose:#b8c6ff; --peach:#e3bcff; --shade:#183a69; --shine:#c3ffff; --trace:#497fa8;
+  --spark:#66ffe5; --idle:#aff5f7; --glyph:#faffff; --active-icon:#182b54;
 }
-.dark .core-art .satellite,.dark .core-art .wafer {filter:drop-shadow(0 8px 13px #00c4ff35)}
+.dark .core-art .satellite,.dark .core-art .wafer {filter:drop-shadow(0 10px 13px #5cbcfb2b)}
 .core-art .orbit {animation:core-turn 28s linear infinite}
 .core-art .mote {animation:core-float 4.6s ease-in-out infinite}
 .core-art .glyph {animation:swap-glyph 12s ease-in-out infinite}
@@ -49,7 +49,7 @@
 @keyframes core-float {0%,100%{opacity:.15;transform:translateY(6px)}50%{opacity:.96;transform:translateY(-9px)}}
 @keyframes node-wave {0%{opacity:0;transform:scale(.85)}3%{opacity:.65}12%,100%{opacity:0;transform:scale(1.85)}}
 @keyframes node-fill {0%,25%,100%{opacity:0}3%,22%{opacity:1}}
-@keyframes node-ink {0%,25%,100%{color:var(--idle)}3%,22%{color:white}}
+@keyframes node-ink {0%,25%,100%{color:var(--idle)}3%,22%{color:var(--active-icon)}}
 @keyframes node-transfer {0%,1%{stroke-dashoffset:21;opacity:0}2%{opacity:1}8%,100%{stroke-dashoffset:-100;opacity:0}}
 @keyframes swap-glyph {
   0%,4%,32%,100%{opacity:0;transform:translateY(9px) scale(.65)}
@@ -63,3 +63,13 @@
   .core-art .glyph:first-child {opacity:1}
   .core-art .node-icon {color:var(--idle)}
 }
+
+.core-art .surface-reflection {pointer-events:none;opacity:.78}
+.dark .core-art .surface-reflection {opacity:.36}
+.core-art .floor-light {animation:floor-breathe 6s ease-in-out infinite}
+@keyframes floor-breathe {0%,100%{opacity:.65}50%{opacity:.95}}
+:root[data-motion=reduced] .core-art * {animation:none!important}
+:root[data-motion=reduced] .core-art :is(.node-on,.node-wave,.packet,.echo-ring,.glyph){opacity:0}
+:root[data-motion=reduced] .core-art .glyph:first-child{opacity:1}
+:root[data-motion=reduced] .core-art .node-icon{color:var(--idle)}
+:root[data-motion=reduced] .core-art .core-stack{transform:none;transition:none}

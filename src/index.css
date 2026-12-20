@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 .desktop-links a:hover,footer a:hover,.suggestions a:hover {color:var(--violet)}
 .primary-link {padding:12px 18px;gap:8px;border-radius:12px;background:var(--color-ink);color:var(--paper);transition:transform .2s}
 .primary-link:hover {transform:translateY(-2px)}
-.launch {overflow:hidden;background:radial-gradient(ellipse at 76% 49%,#8260ff20,transparent 43%),linear-gradient(160deg,var(--paper),transparent);border-bottom:1px solid var(--line)}
+.launch {overflow:hidden;background:radial-gradient(ellipse at 78% 35%,#cdefff44,transparent 36%),radial-gradient(ellipse at 82% 70%,#e7cdf540,transparent 43%),linear-gradient(160deg,var(--paper),transparent);border-bottom:1px solid var(--line)}
 .stage {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;padding-block:40px;position:relative}
 .eyeline,.editor-meta {font:500 11px var(--font-mono);letter-spacing:.11em;color:var(--violet);gap:8px}
 .stage h1 {font-size:clamp(44px,5.2vw,76px);line-height:1.06;font-weight:700;letter-spacing:-.068em;margin:22px 0}
@@ -243,3 +243,5 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 }
 :root[data-motion=reduced] .hero-phrase {animation:none!important;opacity:0;transform:none;filter:none}
 :root[data-motion=reduced] .hero-phrase:first-child {opacity:1}
+
+.dark .launch{background:radial-gradient(ellipse at 76% 49%,#5f8dd51c,transparent 43%),linear-gradient(160deg,var(--paper),transparent)}

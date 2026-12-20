@@ -1,0 +1,28 @@
+export type SpecialResult={text?:string;blob?:Blob;name?:string};
+const raster=/^image\/(png|jpeg|webp|gif|bmp|avif)$/;
+const asBlob=(canvas:HTMLCanvasElement)=>new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error("Canvas encoding failed.")),"image/png"));
+const safeName=(x:string)=>x.replace(/[^a-zA-Z0-9._-]/g,"_").replace(/^\.+/,"").slice(0,100)||"file";
+export function sandboxDocument(html:string){return '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'; connect-src \'none\'">'+html}
+export async function runSpecial(id:string,a:string,b:string,files:File[]):Promise<SpecialResult>{
+ if(a.length>200000||b.length>10000)throw Error("Input too large.");
+ if(files.reduce((n,f)=>n+f.size,0)>80*1024*1024||files.length>100)throw Error("Maximum 100 files and 80 MB total.");
+ const file=files[0];
+ if(id==="checksum"){if(!file)throw Error("Choose a file.");if(!["SHA-256","SHA-384","SHA-512"].includes(a))throw Error("Choose a supported hash.");return {text:Array.from(new Uint8Array(await crypto.subtle.digest(a,await file.arrayBuffer())),v=>v.toString(16).padStart(2,"0")).join("")}}
+ if(id==="zip"||id==="rename"){if(!files.length)throw Error("Select files.");const {zip}=await import("fflate");const items:Record<string,Uint8Array>=Object.create(null);for(let i=0;i<files.length;i++){const f=files[i],name=id==="rename"?safeName(a)+"-"+String(i+1).padStart(3,"0")+(f.name.includes(".")?"."+safeName(f.name.split(".").pop()!):""):safeName(f.name);let unique=name,n=1;while(Object.hasOwn(items,unique))unique=n+++"-"+name;items[unique]=new Uint8Array(await f.arrayBuffer())}const bytes=await new Promise<Uint8Array>((resolve,reject)=>zip(items,{level:3},(e,d)=>e?reject(e):resolve(d)));return {text:Object.keys(items).join("\n"),blob:new Blob([Uint8Array.from(bytes)],{type:"application/zip"}),name:safeName(a)+".zip"}}
+ if(id==="api-request"){const u=new URL(a);if(!["https:","http:"].includes(u.protocol)||u.username||u.password||!["GET","HEAD"].includes(b))throw Error("Enter an HTTP(S) URL and GET or HEAD.");const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);try{const res=await fetch(u,{method:b,credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:ctl.signal});let body="";const reader=res.body?.getReader();if(reader){const decoder=new TextDecoder();let total=0;while(true){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>1e6){await reader.cancel();body+="\n[Response truncated at 1 MB]";break}body+=decoder.decode(value,{stream:true})}body+=decoder.decode()}return {text:res.status+" "+res.statusText+"\n"+Array.from(res.headers,([k,v])=>k+": "+v).join("\n")+"\n\n"+body}}finally{clearTimeout(timer)}}
+ if(id==="mermaid"){if(/%%\s*\{|^\s*---|\bclick\s|<\/?(?:script|iframe|img)\b/im.test(a))throw Error("Diagram configuration, links and embedded remote media are disabled.");const {default:mermaid}=await import("mermaid");mermaid.initialize({startOnLoad:false,securityLevel:"strict",maxTextSize:20000,theme:"neutral"});const {svg}=await mermaid.render("diagram-"+crypto.randomUUID(),a);return {blob:new Blob([svg],{type:"image/svg+xml"}),name:"diagram.svg"}}
+ if(id==="code-play")return {text:sandboxDocument(a)};
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:id==="qr-read"})!;
+ if(id==="qr"){const QR=await import("qrcode");await QR.toCanvas(canvas,a,{width:512,margin:4,errorCorrectionLevel:"M"});return {blob:await asBlob(canvas),name:"qr.png"}}
+ if(id==="barcode"){const {default:JsBarcode}=await import("jsbarcode");JsBarcode(canvas,a,{format:"CODE128",displayValue:true,margin:16});return {blob:await asBlob(canvas),name:"barcode.png"}}
+ if(!file||!raster.test(file.type))throw Error("Choose a supported raster image.");
+ if(id==="metadata"){const exifr=await import("exifr");return {text:JSON.stringify({name:file.name,size:file.size,type:file.type,metadata:await exifr.parse(file,{tiff:true,exif:true,gps:true,iptc:true,xmp:true,icc:true}).catch(()=>undefined)??"No supported metadata found"},null,2)}}
+ const img=await createImageBitmap(file);
+ try{const w=img.width,h=img.height;if(w*h>32e6)throw Error("Image exceeds 32 million pixels.");canvas.width=w;canvas.height=h;
+ if(id==="crop"){const p=a.split(",").map(Number),[x,y,cw,ch]=p;if(p.length!==4||p.some(v=>!Number.isInteger(v))||x<0||y<0||cw<1||ch<1||x+cw>w||y+ch>h)throw Error("Enter x,y,width,height within the image.");canvas.width=cw;canvas.height=ch;ctx.drawImage(img,x,y,cw,ch,0,0,cw,ch)}
+ else if(id==="rotate-image"){if(!["90","180","270","flip-h","flip-v"].includes(a))throw Error("Choose an orientation.");if(a==="90"||a==="270"){canvas.width=h;canvas.height=w}ctx.translate(canvas.width/2,canvas.height/2);if(a==="flip-h")ctx.scale(-1,1);else if(a==="flip-v")ctx.scale(1,-1);else ctx.rotate(Number(a)*Math.PI/180);ctx.drawImage(img,-w/2,-h/2)}
+ else{ctx.drawImage(img,0,0);if(id==="watermark-image"){const size=Math.max(12,Math.round(Math.min(w,h)*.08));ctx.font="bold "+size+"px sans-serif";ctx.textAlign="right";ctx.textBaseline="bottom";ctx.fillStyle="#ffffffd9";ctx.shadowColor="#000";ctx.shadowBlur=4;ctx.fillText(a,w-12,h-12,w-24)}}
+ if(id==="qr-read"){const {default:jsQR}=await import("jsqr");const data=ctx.getImageData(0,0,w,h);const qr=jsQR(data.data,w,h);if(!qr)throw Error("No QR code detected.");return {text:qr.data}}
+ return {blob:await asBlob(canvas),name:id+".png",text:canvas.width+" × "+canvas.height+" px"}
+ }finally{img.close()}
+}

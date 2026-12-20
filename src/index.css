@@ -245,3 +245,11 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
 :root[data-motion=reduced] .hero-phrase:first-child {opacity:1}
 
 .dark .launch{background:radial-gradient(ellipse at 76% 49%,#5f8dd51c,transparent 43%),linear-gradient(160deg,var(--paper),transparent)}
+
+
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
+.category-tile{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);transition:transform .2s,border-color .2s}
+.category-tile:hover{border-color:var(--violet);transform:translateY(-2px)}
+.category-tile strong,.category-tile small{display:block}
+.category-tile small{color:var(--muted);font-size:12px;margin-top:3px}
+@media(prefers-reduced-motion:reduce){.category-tile{transition:none}.category-tile:hover{transform:none}}

@@ -3,7 +3,7 @@
 .core-art:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 44% 33%,#dcfaffaa,transparent 44%),radial-gradient(ellipse at 73% 56%,#f8d8ed7d,transparent 60%),radial-gradient(ellipse at 45% 70%,#d6cdfd77,transparent 64%)}
 .dark .core-art:before {background:radial-gradient(ellipse,#006b9657,transparent 68%)}
 .core-stack {transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .56s ease-out}
-.wafer,.satellite {filter:drop-shadow(0 13px 13px #746cbd25)}
+.wafer,.satellite {filter:drop-shadow(0 13px 13px #746cbd40)}
 .wafer-2,.satellite {animation:levitate 3s ease-in-out infinite}
 .wafer-1 {animation:levitate 6s -.6s ease-in-out infinite;--lift:-7px}
 .satellite {--lift:-6px}
@@ -22,9 +22,9 @@
 }
 /* Porcelain, blue iris and pink opal */
 .core-art {
-  --sky:#c9f8ff; --blue:#a9d5ff; --deep:#9598e7; --purple:#c4b3fa;
-  --rose:#ffd6eb; --peach:#ffe6cf; --shade:#a3a1e4; --shine:#fff; --trace:#a5a2dd;
-  --spark:#35b9cf; --idle:#6256a6; --glyph:#525089; --active-icon:#4e498b;
+  --sky:#69dce8; --blue:#679af2; --deep:#6658c5; --purple:#a383e9;
+  --rose:#ee9dc8; --peach:#ffc596; --shade:#7c71ca; --shine:#f9ffff; --trace:#8b85cf;
+  --spark:#138ea8; --idle:#51439b; --glyph:#3b3677; --active-icon:#3e3389;
 }
 /* Deep ocean glass with turquoise highlights */
 .dark .core-art {
@@ -64,7 +64,7 @@
   .core-art .node-icon {color:var(--idle)}
 }
 
-.core-art .surface-reflection {pointer-events:none;opacity:.78}
+.core-art .surface-reflection {pointer-events:none;opacity:.42}
 .dark .core-art .surface-reflection {opacity:.36}
 .core-art .floor-light {animation:floor-breathe 6s ease-in-out infinite}
 @keyframes floor-breathe {0%,100%{opacity:.65}50%{opacity:.95}}
@@ -73,3 +73,4 @@
 :root[data-motion=reduced] .core-art .glyph:first-child{opacity:1}
 :root[data-motion=reduced] .core-art .node-icon{color:var(--idle)}
 :root[data-motion=reduced] .core-art .core-stack{transform:none;transition:none}
+

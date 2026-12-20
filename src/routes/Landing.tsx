@@ -1,8 +1,9 @@
 import { HeroCore } from "../components/HeroCore";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, ArrowRight, Lock } from "lucide-react";
+import { Search, ArrowRight, Lock, RefreshCw, ArrowUpRight } from "lucide-react";
 import { categories, tools } from "../lib/tools";
+import { categoryIcons } from "../lib/categoryIcons";
 import { siteConfig } from "../lib/siteConfig";
 import { LandingNav } from "../components/LandingNav";
 import { CommandPalette } from "../components/CommandPalette";
@@ -12,6 +13,13 @@ import { FaqItem } from "../components/FaqItem";
 const featured = ["/json/formatter","/jwt/validator","/encoding/base64","/identity/uuid","/encoding/regex","/security/hash"]
   .flatMap(path=>tools.filter(t=>t.path===path));
 
+function recommend(previous: string[] = []) {
+  const pool=tools.filter(t=>!previous.includes(t.id));
+  const groups=[...new Set(pool.map(t=>t.category))];
+  for(let i=groups.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[groups[i],groups[j]]=[groups[j],groups[i]];}
+  return groups.slice(0,6).map(c=>{const options=pool.filter(t=>t.category===c);return options[Math.floor(Math.random()*options.length)]});
+}
+
 const faqs = [
   {
     q: "Is SYNTRA actually free?",
@@ -19,7 +27,7 @@ const faqs = [
   },
   {
     q: "Does any of my data get sent to a server?",
-    a: "No. Every tool — JWT decoding, encryption, hashing, JSON processing — runs locally in your browser using the Web Crypto API and client-side libraries. Nothing you type is transmitted anywhere.",
+    a: "Your local tools process files and text on your device. The optional API Request Playground is the exception: it sends an HTTP request to your selected destination only when you explicitly run it.",
   },
   {
     q: "What is the JWT Fuzzer, and is it safe to use?",
@@ -41,6 +49,8 @@ const faqs = [
 
 export default function Landing() {
   const [open, setOpen] = useState(false);
+  const [recommended,setRecommended]=useState(()=>{let previous:string[]=[];try{previous=JSON.parse(sessionStorage.getItem("syntra-recommendations")??"[]")}catch{}return recommend(Array.isArray(previous)?previous:[])});
+  useEffect(()=>{try{sessionStorage.setItem("syntra-recommendations",JSON.stringify(recommended.map(t=>t.id)))}catch{}},[recommended]);
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
@@ -73,9 +83,12 @@ export default function Landing() {
         </div>
       </section>
       <section className="frame shelf" id="features">
-        <div className="section-line"><h2>Quick access</h2><Link to="/app">All {tools.length} tools <ArrowRight size={16}/></Link></div>
-        <ToolCards items={featured} preview/>
-        <div className="chip-row mt-6">{categories.map(c=><Link key={c.id} to={"/app?category="+c.id}>{c.shortLabel} <small>{tools.filter(t=>t.category===c.id).length}</small></Link>)}</div>
+        <div className="section-line"><h2>Discover a tool</h2><div className="flex flex-wrap items-center gap-4"><button className="inline-flex items-center" onClick={()=>setRecommended(recommend(recommended.map(t=>t.id)))}><RefreshCw size={15}/> Shuffle</button><Link to="/app">All {tools.length} tools <ArrowRight size={16}/></Link></div></div>
+        <ToolCards items={recommended} preview/>
+        </section>
+      <section className="frame shelf" id="categories">
+        <div className="section-line"><div><h2>Explore by category</h2><p className="text-sm text-[var(--muted)] mt-2">Find the right workspace for your next task.</p></div><Link to="/app">Browse workspace <ArrowRight size={16}/></Link></div>
+        <div className="category-grid">{categories.map(c=>{const Icon=categoryIcons[c.id];return <Link className="category-tile" key={c.id} to={"/app?category="+c.id}><span className="tile-icon" data-group={c.id}><Icon size={20}/></span><span><strong>{c.shortLabel}</strong><small>{tools.filter(t=>t.category===c.id).length} tools</small></span><ArrowUpRight size={15} className="ml-auto opacity-50"/></Link>})}</div>
       </section>
       <section id="faq" className="frame shelf faq-grid">
         <h2>Common questions</h2>
@@ -89,3 +102,4 @@ export default function Landing() {
     </footer>
   </div>;
 }
+

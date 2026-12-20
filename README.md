@@ -6,9 +6,9 @@
 
 **Developer tools, right in your browser.**
 
-100 JWT, JSON, cryptography, encoding, identity, and web utilities in one fast, client-side workspace.
+160 developer, design, data, image, security, and productivity utilities in one fast, client-side workspace.
 
-**Nothing you type is sent to a server.**
+**No backend, accounts, ads or required API keys.**
 
 [Live demo](https://dev-tools-suite-xi.vercel.app/)
 
@@ -46,7 +46,7 @@ Copy, download, preview, or export
 
 ## Features
 
-- **100 tools across 15 categories**
+- **160 tools across 15 categories**
 - **JWT** decoding, verification, signing, formatting, generation, and fuzzing
 - **JSON** formatting, validation, conversion, diffing, JSONPath, schema validation, and editing
 - **Cryptography** with AES-256-GCM, RSA-OAEP, hashing, and key generation
@@ -72,7 +72,7 @@ Copy, download, preview, or export
 
 ## Expanded workspace
 
-70 additional local utilities in text, time, frontend, data, API, Git, AI engineering and files. Includes a character-based token estimator (not a model tokenizer), manual pricing, template tools without AI API calls, canvas-based image operations, worker processing, local tool-to-tool transfer, and cached offline assets. Syntax formatters for JavaScript/CSS/HTML, GraphQL, TOML, automatic QR generation and true tokenization require further work. No backend or external inference service is used.
+130 additional utilities across text, time, frontend, data, API, Git, AI engineering and files. Includes browser-based syntax formatters, TOML conversion, QR generation and reading, barcode generation, image editing, ZIP archives, Mermaid diagrams, model tokenization, and file checksums. The optional API Request Playground makes user-initiated GET/HEAD requests directly to a CORS-enabled destination. No application backend or external inference service is used.
 
 ## Screenshots (previous design)
 
@@ -163,7 +163,7 @@ Each tool follows a simple pattern: **route component + reusable logic module + 
 
 ## Security & Privacy
 
-SYNTRA is designed around local processing. User-provided text and files are processed in the browser rather than uploaded to an application backend.
+SYNTRA is designed around local processing. User-provided text and files are processed in the browser rather than uploaded to an application backend. The API Request Playground is an explicit network-request utility; it contacts only the URL you choose when you click Send. The code playground executes user code in a sandboxed iframe.
 
 For sensitive cryptographic material, users should still verify the implementation and environment before relying on generated output in production systems.
 
@@ -172,3 +172,4 @@ Detailed testing and hardening notes are available in [`docs/development-details
 ## License
 
 [MIT](LICENSE)
+

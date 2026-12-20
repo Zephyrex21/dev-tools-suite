@@ -216,3 +216,7 @@ a:focus-visible,button:focus-visible,.lookup:focus-within {outline:2px solid var
   .mast .primary-link {padding:10px}
   .mast .primary-link svg {display:none}
 }
+
+.syntra-demo-motion {animation:syntra-sample .5s ease both;}
+@keyframes syntra-sample {from{opacity:0;transform:translateY(var(--demo-y,12px))}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.syntra-demo-motion{animation:none}}

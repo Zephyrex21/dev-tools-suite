@@ -1,7 +1,7 @@
 import { recent } from "../lib/workspace";
-import { toolByPath } from "../lib/tools";
+import { tools, toolByPath } from "../lib/tools";
 import { useEffect, useRef, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { TopBar } from "./TopBar";
 import { Sidebar, SidebarContent } from "./Sidebar";
@@ -10,6 +10,8 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { useFocusTrap } from "../hooks/useFocusTrap";
 
 export function Layout() {
+  const [rail,setRail]=useState(false);
+  const visited=recent.useIds();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { pathname } = useLocation();
@@ -48,7 +50,7 @@ export function Layout() {
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
       <div className="mx-auto flex max-w-[1560px]">
-        <Sidebar />
+        {!rail && <Sidebar />}
 
         {drawerOpen && (
           <div
@@ -86,6 +88,11 @@ export function Layout() {
 
         <main id="main-content" className="min-w-0 flex-1 px-4 py-8 md:px-6 xl:px-10">
           <div className="mx-auto max-w-[1180px]">
+            <div className="flex items-center gap-2 mb-4 flex-wrap text-xs">
+              <button className="hidden md:inline-flex rounded-lg border border-[var(--line)] px-3 py-2" onClick={()=>setRail(x=>!x)}>{rail?"Show sidebar":"Hide sidebar"}</button>
+              <Link to="/settings" className="rounded-lg border border-[var(--line)] px-3 py-2">Preferences</Link>
+              {visited.slice(0,4).map(id=>{const t=tools.find(x=>x.id===id);return t?<Link key={id} to={t.path} className={"rounded-lg border px-3 py-2 "+(pathname===t.path?"border-[var(--violet)] text-[var(--violet)]":"border-[var(--line)]")}>{t.name}</Link>:null;})}
+            </div>
             <ErrorBoundary key={pathname}>
               <Outlet />
             </ErrorBoundary>

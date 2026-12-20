@@ -42,6 +42,9 @@ const ResourcesLorem = lazy(() => import("./routes/resources/LoremIpsum"));
 const ResourcesUrlParser = lazy(() => import("./routes/resources/UrlParser"));
 const ResourcesHtmlEntities = lazy(() => import("./routes/resources/HtmlEntities"));
 
+const ExpandedTool = lazy(() => import("./routes/ExpandedTool"));
+const Preferences = lazy(() => import("./routes/Preferences"));
+
 function RouteFallback() {
   return (
     <div className="flex h-64 items-center justify-center">
@@ -60,6 +63,8 @@ export default function App() {
 
           <Route element={<Layout />}>
             <Route path="/app" element={<Home />} />
+            <Route path="/tools/:id" element={<ExpandedTool />} />
+            <Route path="/settings" element={<Preferences />} />
 
             <Route path="/jwt/validator" element={<JwtValidator />} />
             <Route path="/jwt/encode" element={<JwtEncode />} />

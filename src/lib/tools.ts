@@ -1,8 +1,9 @@
+import { newCategories, newTools } from "./expansionCatalog";
 export interface ToolMeta {
   id: string;
   name: string;
   path: string;
-  category: "jwt" | "json" | "crypto" | "security" | "identity" | "encoding" | "resources";
+  category: "jwt" | "json" | "crypto" | "security" | "identity" | "encoding" | "resources" | typeof newCategories[number]["id"];
   description: string;
 }
 
@@ -49,6 +50,7 @@ export const categories: { id: ToolMeta["category"]; label: string; shortLabel: 
     shortLabel: "Resources",
     blurb: "Placeholder text, URL parsing, and an HTML entities reference — the small utilities you reach for constantly.",
   },
+  ...newCategories,
 ];
 
 export const tools: ToolMeta[] = [
@@ -94,6 +96,7 @@ export const tools: ToolMeta[] = [
   { id: "resources-lorem", name: "Lorem Ipsum Generator", path: "/resources/lorem-ipsum", category: "resources", description: "Generate placeholder text by words, sentences, or paragraphs." },
   { id: "resources-url-parser", name: "URL Parser", path: "/resources/url-parser", category: "resources", description: "Break a URL into its components and query parameters." },
   { id: "resources-html-entities", name: "HTML Entities", path: "/resources/html-entities", category: "resources", description: "Encode/decode HTML entities, plus a reference table." },
+  ...newTools,
 ];
 
 export function toolByPath(path: string): ToolMeta | undefined {

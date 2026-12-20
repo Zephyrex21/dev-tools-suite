@@ -6,7 +6,7 @@
 
 **Developer tools, right in your browser.**
 
-30 JWT, JSON, cryptography, encoding, identity, and web utilities in one fast, client-side workspace.
+100 JWT, JSON, cryptography, encoding, identity, and web utilities in one fast, client-side workspace.
 
 **Nothing you type is sent to a server.**
 
@@ -46,7 +46,7 @@ Copy, download, preview, or export
 
 ## Features
 
-- **30 tools across 7 categories**
+- **100 tools across 15 categories**
 - **JWT** decoding, verification, signing, formatting, generation, and fuzzing
 - **JSON** formatting, validation, conversion, diffing, JSONPath, schema validation, and editing
 - **Cryptography** with AES-256-GCM, RSA-OAEP, hashing, and key generation
@@ -69,6 +69,10 @@ Copy, download, preview, or export
 | **Identity** | Password Generator, UUID Generator |
 | **Encoding** | Base64, URL Encoder/Decoder, Regex Tester |
 | **Web** | Lorem Ipsum, URL Parser, HTML Entities |
+
+## Expanded workspace
+
+70 additional local utilities in text, time, frontend, data, API, Git, AI engineering and files. Includes a character-based token estimator (not a model tokenizer), manual pricing, template tools without AI API calls, canvas-based image operations, worker processing, local tool-to-tool transfer, and cached offline assets. Syntax formatters for JavaScript/CSS/HTML, GraphQL, TOML, automatic QR generation and true tokenization require further work. No backend or external inference service is used.
 
 ## Screenshots (previous design)
 
